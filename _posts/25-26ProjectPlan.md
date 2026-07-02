@@ -2,9 +2,11 @@
 title: "프로젝트 계획"
 header:
   overlay_image: ""
+categories:
   - backend
 tags:
-  - html
+  - project
+  - server
 toc : true
 author_profile : false
 sidebar:
