@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1060" viewBox="0 0 800 1060" role="img" aria-labelledby="title desc">
+  <title id="title">Calmland CI/CD 구축 계획</title>
+  <desc id="desc">아직 연결 전인 계획이다. 코드를 GitHub에 올리면 GitHub Actions가 검사하고 결과물을 보관한다. 서버1의 전용 실행기가 서버2 테스트 환경에 배포한다. 검증한 같은 파일을 선택해 운영 반영을 수동 실행한다.</desc>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#61738b"/></marker></defs>
+  <style>text{font-family:'Noto Sans CJK KR','Noto Sans KR','Apple SD Gothic Neo',sans-serif;fill:#182b42}.title{font-size:32px;font-weight:750}.heading{font-size:27px;font-weight:700}.body{font-size:23px}.note{font-size:22px;fill:#53647a}.number{font-size:26px;font-weight:750;fill:#fff}.arrow{fill:none;stroke:#61738b;stroke-width:3;marker-end:url(#arrow)}</style>
+  <rect width="800" height="1060" rx="24" fill="#f4f7fc"/>
+  <text x="40" y="57" class="title">앞으로 연결할 CI/CD 흐름</text>
+  <text x="40" y="96" class="note">구축 계획 · 현재는 수동으로 빌드하고 테스트 중</text>
+  <g>
+    <rect x="48" y="132" width="704" height="126" rx="18" fill="#fff" stroke="#bdcde1" stroke-width="2"/>
+    <circle cx="93" cy="175" r="22" fill="#4269a7"/><text x="93" y="184" text-anchor="middle" class="number">1</text>
+    <text x="132" y="183" class="heading">코드와 설정을 GitHub에 올리기</text>
+    <text x="80" y="226" class="body">게임 저장소 연결부터 시작</text>
+    <path d="M400 261V292" class="arrow"/>
+  </g>
+  <g>
+    <rect x="48" y="306" width="704" height="126" rx="18" fill="#e9f0ff" stroke="#9db7df" stroke-width="2"/>
+    <circle cx="93" cy="349" r="22" fill="#4269a7"/><text x="93" y="358" text-anchor="middle" class="number">2</text>
+    <text x="132" y="357" class="heading">GitHub Actions · 자동 검사</text>
+    <text x="80" y="400" class="body">플러그인 빌드 · 테스트 · 설정 문법 확인</text>
+    <path d="M400 435V466" class="arrow"/>
+  </g>
+  <g>
+    <rect x="48" y="480" width="704" height="126" rx="18" fill="#fff" stroke="#bdcde1" stroke-width="2"/>
+    <circle cx="93" cy="523" r="22" fill="#4269a7"/><text x="93" y="532" text-anchor="middle" class="number">3</text>
+    <text x="132" y="531" class="heading">통과한 파일을 버전별로 보관</text>
+    <text x="80" y="574" class="body">JAR · 설정 · 코드 버전 · SHA256</text>
+    <path d="M400 609V640" class="arrow"/>
+  </g>
+  <g>
+    <rect x="48" y="654" width="704" height="146" rx="18" fill="#e8f5ef" stroke="#9dcbb5" stroke-width="2"/>
+    <circle cx="93" cy="697" r="22" fill="#33775a"/><text x="93" y="706" text-anchor="middle" class="number">4</text>
+    <text x="132" y="705" class="heading">테스트 서버에 배포하고 확인</text>
+    <text x="80" y="748" class="body">서버1 전용 실행기 → 서버2 테스트 환경</text>
+    <text x="80" y="780" class="note">기동 확인 + Towny·일꾼 기능 검사</text>
+    <path d="M400 803V834" class="arrow"/>
+  </g>
+  <g>
+    <rect x="48" y="848" width="704" height="126" rx="18" fill="#fff3df" stroke="#dcb877" stroke-width="2"/>
+    <circle cx="93" cy="891" r="22" fill="#9b6922"/><text x="93" y="900" text-anchor="middle" class="number">5</text>
+    <text x="132" y="899" class="heading">확인 후 수동 실행 · 중단 배포</text>
+    <text x="80" y="942" class="body">정상 종료·백업 → 파일 교체 → 재기동</text>
+  </g>
+  <text x="400" y="1021" text-anchor="middle" class="note">운영 월드와 플레이어 데이터는 배포 파일과 분리</text>
+</svg>
