@@ -1,14 +1,176 @@
 ---
-title: "mypage"
-layout: single
-classes:
-  - wide
-  - profile-page
+title: "Portfolio"
+layout: portfolio
 author_profile: true
-breadcrumbs: false
-toc: false
 sidebar:
   nav: "docs"
 ---
 
-{% include profile.html %}
+<div id="main">
+{% include sidebar.html %}
+<main id="portfolio-content" class="archive portfolio-content">
+  <aside class="sidebar__right sticky">
+    <nav class="toc" aria-labelledby="portfolio-toc-title">
+      <header>
+        <h4 class="nav__title" id="portfolio-toc-title"><i class="fas fa-file-alt" aria-hidden="true"></i> On This Page</h4>
+      </header>
+      <ul class="toc__menu">
+        <li><a href="#about">기본 정보 · 이력</a></li>
+        <li><a href="#homelab">Linux Home Lab</a></li>
+        <li><a href="#usage">구축한 인프라의 활용</a></li>
+        <li><a href="#calmland">Calmland</a></li>
+        <li><a href="#chartmaster">ChartMaster</a></li>
+        <li><a href="#sketchflow">Sketch Flow · 캡스톤</a></li>
+        <li><a href="#other">기타 프로젝트</a></li>
+      </ul>
+    </nav>
+  </aside>
+<section id="about" class="intro">
+  <span class="eyebrow">PORTFOLIO</span><h1>인프라·클라우드 엔지니어 포트폴리오</h1>
+  <p class="subtitle">우희석 · 주요 프로젝트와 운영 경험</p>
+  <nav class="featured-projects" aria-label="대표 프로젝트">
+    <a href="#calmland">
+      <strong>Calmland</strong>
+      <span class="featured-projects__domain">인프라 운영 · DevOps</span>
+      <span class="featured-projects__description">Ubuntu PC 두 대에 공개 서버와 모니터링 구축. 지형 로딩 지연을 추적하고 복제 환경에서 직접 부하 시험을 진행해 공개 정원 결정.</span>
+      <span class="featured-projects__stack">Ubuntu · Docker Compose · Nginx · Prometheus/Grafana · GitHub Actions</span>
+    </a>
+    <a href="#chartmaster">
+      <strong>ChartMaster</strong>
+      <span class="featured-projects__domain">주식 데이터 분석 · 파이프라인</span>
+      <span class="featured-projects__description">Airflow로 한·미 주식 데이터 수집과 분석 자동화. 휴장일과 실제 누락을 구분하는 검사 및 재수집 절차 구현. S3 사본의 체크섬 대조.</span>
+      <span class="featured-projects__stack">Python · Apache Airflow · PostgreSQL · AWS S3/IAM</span>
+    </a>
+    <a href="#sketchflow">
+      <strong>Sketch Flow · 캡스톤</strong>
+      <span class="featured-projects__domain">LLM 기반 웹 생성 · 팀 협업</span>
+      <span class="featured-projects__description">스케치에서 실행 가능한 웹을 만드는 팀 캡스톤. 공통 JSON 명세 설계, FastAPI 생성기와 프리뷰 연동 담당. 실행·테스트 기준을 문서로 팀에 공유.</span>
+      <span class="featured-projects__stack">멀티모달 LLM API · JSON Schema/AJV · Next.js · FastAPI · SQLite</span>
+    </a>
+  </nav>
+  <div class="profile-facts">
+    <div><span>이름</span><strong>우희석</strong></div>
+    <div><span>생년월일</span><strong>2001.11.14</strong></div>
+    <div><span>학력</span><strong>전북대학교</strong></div>
+    <div><span>전공</span><strong>산업정보시스템공학<br>복수전공 · 소프트웨어공학</strong></div>
+    <div><span>지역</span><strong>서울 · 전주</strong></div>
+    <div><span>연락처</span><strong><a href="mailto:milkheesuk@naver.com">milkheesuk@naver.com</a></strong></div>
+  </div>
+  <div class="history-columns"><div><h2>이력</h2><dl class="timeline"><div><dt>2021</dt><dd>포토버스·베낭하나 동아리 부원, 총학생회 선거단원</dd></div><div><dt>2023</dt><dd>제22보병사단 병장 만기전역</dd></div><div><dt>2024</dt><dd>과학생회 홍보부장</dd></div><div><dt>2025</dt><dd>과학생회 총무</dd></div></dl></div><div><h2>경진대회</h2><dl class="timeline"><div><dt>2024</dt><dd>LG CNS 최적화 경진대회 참여</dd></div><div><dt>2026</dt><dd>제3회 풍력발전량 예측 AI 경진대회 참여</dd></div></dl><h2>수상</h2><p class="award-text">2026 한국정보기술학회 하계종합학술대회 우수논문 동상<br>2026 전북대 RISE 캡스톤 디자인 경진대회 은상</p></div></div>
+  <div class="links"><a href="{{ '/mypage/' | relative_url }}">마이페이지</a><a href="https://github.com/hiki-pedia">GitHub</a></div>
+</section>
+<section id="homelab" class="section">
+  <p class="eyebrow">주요 프로젝트 · 홈랩</p><h2>두 대의 PC로 홈서버 구축하기: Ubuntu와 내부 네트워크, 원격 접속 환경</h2>
+  <p>Ubuntu PC 두 대로 홈랩을 직접 구축하고 Calmland 운영과 ChartMaster 데이터 처리에 활용.</p>
+  <figure class="hero-image"><img src="{{ '/assets/images/homelap.JPG' | relative_url }}" alt="집에 설치한 홈랩 서버 PC 두 대" loading="lazy"><figcaption>직접 구성한 두 대의 홈랩 서버</figcaption></figure>
+  <div class="nodes"><div><span>SERVER 1</span><strong>관리 진입점 · 서비스 실행</strong><p>Intel i3-4150 · RAM 약 8GB · HDD 1TB</p></div><div><span>SERVER 2</span><strong>서비스 실행 · 데이터 저장</strong><p>Intel i3-6100 · RAM 약 8GB · SSD 120GB + HDD 1TB</p></div></div>
+  <h3>원격 접속과 서버 역할</h3><p>서버 1에 WireGuard 접속 지점을 구성하고 서버 2는 내부 SSH로 관리. 서버 2의 운영체제와 데이터는 각각 SSD와 HDD로 분리.</p>
+  <figure class="full-diagram"><a href="{{ '/assets/images/homelaparch.png' | relative_url }}"><img src="{{ '/assets/images/homelaparch.png' | relative_url }}" alt="Mac에서 WireGuard로 서버 1에 연결하고 내부 SSH로 서버 2를 관리하는 홈랩 구조" loading="lazy"></a><figcaption>홈랩의 원격 관리 경로 · 이미지 선택 시 원본 크기로 보기</figcaption></figure>
+  <a class="text-link" href="{{ '/projects/dual-node-linux-homelab/' | relative_url }}">홈서버 구축 기록 보기</a>
+</section>
+<section id="usage" class="section bridge"><h2>구축한 인프라의 활용</h2><div class="branch"><div class="foundation">Dual-node Linux Home Lab</div><div class="branch-items"><a href="#calmland"><small>서비스 운영</small><strong>Calmland</strong><span>Minecraft 서버 운영과 성능 검증</span></a><a href="#chartmaster"><small>데이터 인프라</small><strong>ChartMaster</strong><span>데이터 수집·검증과 AWS 연계</span></a></div></div></section>
+<section id="calmland" class="section project">
+  <p class="eyebrow">개인 프로젝트 · CALMLAND</p><h2>Calmland: Minecraft 서버 인프라 구축 및 운영</h2>
+  <h3>프로젝트 배경</h3>
+  <p>외부 이용자가 접속할 수 있는 Minecraft 서버를 집의 Ubuntu PC 두 대로 구축하고, 지연과 장애를 직접 확인할 수 있는 운영 환경 구성.</p>
+  <h3>담당 역할과 기술</h3>
+  <p>개인 프로젝트로 네트워크 구성부터 배포, 모니터링, 용량 시험, 백업 복원까지 담당. 서버 1은 Nginx로 공개 접속을 전달하고, 서버 2는 Docker Compose로 Paper를 실행하도록 역할 분리.</p>
+  <p>Prometheus·Grafana로 호스트와 게임 지표 수집. Python·cron으로 백업과 복제 검증 자동화. GitHub Actions는 리소스팩·경제 기능 등의 변경 검사에 적용.</p>
+  <h3>시스템 구조</h3>
+  <p><strong>게임 접속</strong> — 이용자 → 서버 1의 Nginx → 서버 2의 Paper.</p>
+  <p><strong>모니터링과 백업</strong> — 서버 1에서 두 서버의 지표를 모아 Grafana로 확인하고, 서버 2에서 생성한 백업을 서버 1로 복제·검증.</p>
+  <figure class="full-diagram"><a href="{{ '/assets/images/minecraft/compose-operations.svg' | relative_url }}"><img src="{{ '/assets/images/minecraft/compose-operations.svg' | relative_url }}" alt="서버 1의 Nginx와 모니터링, 서버 2의 Paper와 백업 연결 구조" loading="lazy"></a><figcaption>현재 Compose 운영 구조 · 원본 이미지 보기</figcaption></figure>
+  <figure class="wide-image"><img src="{{ '/assets/images/minpost(1).png' | relative_url }}" alt="Calmland Minecraft 운영 월드 풍경" loading="lazy"><figcaption>Calmland에서 운영하는 Minecraft 월드</figcaption></figure>
+  <h3>모니터링·백업·배포의 구현 상세</h3>
+  <div class="operation-topics">
+    <section>
+      <h3>Paper · Docker Compose</h3>
+      <p>다른 서비스와 자원을 공유하도록 Paper 컨테이너에 CPU 3코어 상당·메모리 3GiB·JVM 힙 2GiB 한도 설정. 월드와 플레이어 데이터는 컨테이너 외부에 저장.</p>
+    </section>
+    <section>
+      <h3>Nginx TCP · WireGuard · SSH</h3>
+      <p>공개 접속은 서버 1의 <strong>Nginx TCP 프록시</strong>에서 서버 2의 Paper로 전달. 관리자 접속 경로는 WireGuard와 내부 SSH로 분리.</p>
+      <p>DuckDNS 주소 자동 갱신 설정 후 외부 회선에서 계정 인증과 월드 입장 확인.</p>
+      <figure class="topic-figure"><img src="{{ '/assets/portfolio/network.svg' | relative_url }}" alt="게임 접속과 원격 관리 경로 구성도" loading="lazy"><figcaption>공개 게임 접속과 원격 관리 경로</figcaption></figure>
+    </section>
+    <section>
+      <h3>Prometheus · Grafana · Discord</h3>
+      <p>CPU와 메모리만으로는 게임 지연을 판단하기 어려워 Prometheus에 호스트와 게임 지표를 함께 연결. Grafana에서 CPU·메모리와 TPS·MSPT·JVM 상태를 나란히 비교.</p>
+      <p>지표 수집 중단과 낮은 TPS에 Discord 알림 설정. 별도 시험 규칙으로 발생·해제 메시지 도착 확인.</p>
+      <figure class="topic-figure"><img src="{{ '/assets/portfolio/monitoring.svg' | relative_url }}" alt="Exporter에서 Prometheus와 Grafana를 거쳐 Discord로 이어지는 지표 수집과 알림 흐름" loading="lazy"><figcaption>호스트·게임 지표 수집과 알림 흐름</figcaption></figure>
+    </section>
+    <section>
+      <h3>Python · cron · 백업</h3>
+      <p>월드·플레이어·플러그인 데이터의 백업 시점을 맞추기 위해 Python과 cron으로 정상 종료 → 백업 → 체크섬 검사 → 재기동 순서 자동화.</p>
+      <p>서버 1에서 완료된 백업을 매시간 가져와 검증하고, 복제 확인 이후 경과 시간을 Grafana에 표시.</p>
+      <p>별도 환경에서 백업 복원 후 서버 기동 확인. 외부 장소에 사본을 보관하는 작업은 후속 과제.</p>
+      <figure class="topic-figure"><img src="{{ '/assets/portfolio/backup.svg' | relative_url }}" alt="서버 2의 콜드 백업과 서버 1의 사본 검증 흐름" loading="lazy"><figcaption>정상 종료 후 백업·검증·기동 및 사본 보관 절차</figcaption></figure>
+    </section>
+    <section>
+      <h3>GitHub Actions · CI/CD</h3>
+      <p>GitHub Actions에서 변경 파일 범위·리소스팩·경제 거래·SQLite 마이그레이션 검사와 커밋별 결과 보관 구성.</p>
+      <p>운영 배포는 정상 종료 → 백업 → 파일 교체 → 재기동 순으로 수동 진행. 시험을 통과한 빌드의 운영 반영 자동화는 계획 단계.</p>
+      <figure class="topic-figure"><a href="{{ '/assets/images/minecraft/calmland-cicd-plan.svg' | relative_url }}"><img src="{{ '/assets/images/minecraft/calmland-cicd-plan.svg' | relative_url }}" alt="계획 중인 GitHub Actions 검사, 테스트 배포 및 수동 운영 반영 흐름" loading="lazy"></a><figcaption>CI/CD 목표 구성 · 계획 단계</figcaption></figure>
+    </section>
+    <section>
+      <h3>Kubernetes · kind</h3>
+      <p>별도 kind 환경에서 Pod 자동 재생성과 PVC 파일 보존 확인. 공개 서버는 Docker Compose로 운영. Paper의 Kubernetes 배포는 후속 실습.</p>
+      <figure class="topic-figure"><a href="{{ '/assets/images/minecraft/kubernetes-lab-plan.svg' | relative_url }}"><img src="{{ '/assets/images/minecraft/kubernetes-lab-plan.svg' | relative_url }}" alt="기존 운영을 유지하며 별도 시험 클러스터에서 Paper와 저장소를 검증하는 계획" loading="lazy"></a><figcaption>Paper 서버 대상 Kubernetes 실습 목표 구성 · 계획 단계</figcaption></figure>
+    </section>
+  </div>
+  <div class="links"><a href="{{ '/projects/calmland-cicd/' | relative_url }}">CI/CD 계획과 진행 기록</a><a href="{{ '/projects/minecraft-kubernetes-lab/' | relative_url }}">Minecraft 서버 운영 (2) : Kubernetes 실습</a></div>
+  <h3 class="block-heading">문제 발생 및 해결</h3>
+  <div class="numbered-cases">
+    <article><h4>부하 시험으로 공개 정원 결정</h4><p>공개 정원을 정하기 위해, 운영 월드에 영향을 주지 않는 동일 자원 한도의 복제 환경에서 5·10·15·20개 봇으로 단계별 시험. 10개 봇의 30분 이동 시험에서 20 TPS·틱 처리 시간 p99 49.57ms를 확인해 공개 정원 10명으로 결정.</p><p class="note">통제된 오버월드 분산 이동 기준. 전투와 장기 이용은 별도 검증 범위.</p></article>
+    <article><h4>지형 로딩 지연 원인 분석</h4><p>TPS가 정상인데도 지형 표시가 늦어 게임 지표와 CPU 사용률을 함께 확인. 접속 중 처리할 지형 생성 작업을 줄이기 위해 월드 범위를 조정하고 청크를 사전 생성한 뒤 저장 결과 대조.</p><p>1인 이동 시험의 평균 CPU 사용률 139.99% → 56.58% 기록.</p><p class="note">논리 CPU 하나를 100%로 환산. 시드·Paper 버전·자원 한도 등이 함께 바뀐 조건에서 비교.</p></article>
+    <article><h4>서버 간 지표 수집 복구</h4><p>서버 간 지표 수집 시간 초과를 방화벽과 Docker 포트 매핑에서 추적. 수집 서버에만 접근을 허용한 뒤 Prometheus에서 수집 복구 확인.</p></article>
+  </div>
+  <div class="image-pair"><figure><a href="{{ '/assets/images/minpost(2).png' | relative_url }}"><img src="{{ '/assets/images/minpost(2).png' | relative_url }}" alt="부하 시험 중 Grafana 호스트 CPU와 메모리 지표" loading="lazy"></a><figcaption>부하 시험 중 호스트 자원 관측</figcaption></figure><figure><a href="{{ '/assets/images/minpost(3).png' | relative_url }}"><img src="{{ '/assets/images/minpost(3).png' | relative_url }}" alt="Grafana 게임 대시보드의 TPS, MSPT, 접속자와 JVM 지표" loading="lazy"></a><figcaption>게임 지표와 JVM 대시보드</figcaption></figure></div>
+  <div class="links"><a href="{{ '/projects/minecraftgameserver/' | relative_url }}">운영 상세 기록</a><a href="{{ '/docs/minecraft/capacity-test/' | relative_url }}">부하 시험 방법과 결과</a><a href="{{ '/docs/minecraft/calmland-capacity-20261104-results.json' | relative_url }}">시험 집계 JSON</a></div>
+</section>
+<section id="chartmaster" class="section project">
+  <p class="eyebrow">개인 프로젝트 · CHARTMASTER</p><h2>ChartMaster: Airflow와 AWS를 활용한 주식 데이터 기반 AI 분석 시스템</h2>
+  <h3>프로젝트 배경</h3>
+  <p>한국·미국 주식 데이터를 분석하고 예측 결과를 조회할 수 있도록, 홈서버에 시세를 꾸준히 쌓고 누락과 가격 이상을 점검하는 데이터 파이프라인 구축.</p>
+  <h3>담당 역할과 기술</h3>
+  <p>Python 수집·정제 작업과 Airflow DAG를 직접 구성해 시장별 실행 순서와 재시도 관리. PostgreSQL에는 실행·품질 이력 저장, FastAPI와 Electron을 연결해 가격과 예측 결과 조회.</p>
+  <p>홈서버의 파일을 AWS S3에 복제하고, IAM으로 복제 경로에 필요한 권한만 부여.</p>
+  <h3>데이터 파이프라인 구조</h3>
+  <p>Airflow가 시장별 수집·정제·품질 검사 순서를 관리. 검사 후 분석·예측 작업과 S3 파일 복제를 각각 실행하고, 조회 화면은 FastAPI를 통해 결과를 읽는 구조.</p>
+  <div class="pipeline"><span>수집</span><span>정제·병합</span><span>품질 검사</span><span>가공·예측 / S3 복제</span></div>
+  <div class="stack-list">
+    <div><strong>Python · Airflow · Docker Compose</strong><p>Python으로 수집·정제 작업 구현. Airflow DAG에서 시장별 실행 순서와 재시도 관리.</p></div>
+    <div><strong>PostgreSQL · 파일 저장소</strong><p>시계열 파일과 실행 메타데이터를 분리. PostgreSQL에서 실행·품질·모델 이력 추적.</p></div>
+    <div><strong>FastAPI · Electron · React</strong><p>FastAPI로 가격·품질·예측 결과를 제공하고 Electron 화면에서 조회.</p></div>
+    <div><strong>AWS S3 · IAM</strong><p>S3 공개 접근 차단·암호화·버전 관리 설정. IAM 권한은 복제 대상 경로로 제한.</p></div>
+  </div>
+  <h3 class="block-heading">데이터 누락 복구와 품질 검사</h3>
+  <div class="numbered-cases">
+    <article><h4>서버 중단 뒤 누락 구간 복구</h4><p>서버가 꺼진 동안 빠진 거래일을 복구하기 위해 Airflow의 실행 이력 대신 실제 저장 파일을 기준으로 누락 구간 판정. 최근 거래일을 겹쳐 수집하고 누락 구간만 다시 채우는 작업 구현.</p></article>
+    <article><h4>휴장과 누락 구분 및 가격 이상 보완</h4><p>거래소 일정으로 휴장일과 수집 누락을 구분. 원본을 보존하고 다른 수집 경로와 대조해 가격 이상 16행과 누락 거래일 5개 보완.</p><p class="note">교차 확인에 Naver 기반 수집 경로 사용.</p></article>
+  </div>
+  <div class="image-pair"><figure><a href="{{ '/assets/images/chartpost(1).JPG' | relative_url }}"><img src="{{ '/assets/images/chartpost(1).JPG' | relative_url }}" alt="ChartMaster Airflow DAG 작업 연결과 실행 상태" loading="lazy"></a><figcaption>Airflow DAG 작업 흐름과 실행 상태</figcaption></figure><figure><a href="{{ '/assets/images/chartpost(2).png' | relative_url }}"><img src="{{ '/assets/images/chartpost(2).png' | relative_url }}" alt="ChartMaster Electron 종목 상세 차트 화면" loading="lazy"></a><figcaption>Electron 종목 상세 조회 화면</figcaption></figure></div>
+  <h3>파일 사본과 DB 복원 검증</h3><p>업로드 성공 여부에 더해 원본과 같은 내용이 복제됐는지 확인하기 위해 S3 객체 1,054개를 다시 내려받아 SHA-256 체크섬 대조. PostgreSQL 백업은 별도 임시 DB에 복원.</p>
+  <figure class="evidence-image"><a href="{{ '/assets/images/chartpost(3).png' | relative_url }}"><img src="{{ '/assets/images/chartpost(3).png' | relative_url }}" alt="Airflow 주간 파일과 PostgreSQL 백업 검증 로그" loading="lazy"></a><figcaption>주간 파일·DB 백업 검증 로그</figcaption></figure>
+  <p>모델 정기 실행과 S3 복제 상태는 후속 검증 범위.</p>
+  <a class="text-link" href="{{ '/projects/chartmaster-ai-stock-data-platform/' | relative_url }}">ChartMaster 구축·검증 기록 보기</a>
+</section>
+<section id="sketchflow" class="section project">
+  <p class="eyebrow">협업 경험 · SKETCH FLOW</p><h2>스케치 기반 자동 동적 소프트웨어 프로토타입 생성 시스템</h2>
+  <h3>프로젝트 배경</h3>
+  <p>손으로 그린 화면과 자연어 요구사항을 브라우저에서 조작할 수 있는 웹으로 변환하는 팀 캡스톤. 화면 이동과 입력뿐 아니라 API 호출과 데이터 저장까지 확인할 수 있는 프로토타입 구축.</p>
+  <h3>담당 역할과 기술</h3>
+  <p>공통 JSON 명세 설계와 JSON Schema·AJV 검증, FastAPI·SQLite 생성기, 프리뷰 통합 담당. 팀 시스템은 멀티모달 LLM API로 스케치를 분석하고 Next.js 화면과 백엔드 코드 생성.</p>
+  <h3>시스템 구조</h3><p>멀티모달 LLM API의 분석 결과를 공통 JSON 명세로 정리. 화면·경로·API·데이터 구조가 어긋나지 않도록 같은 명세를 사용하고 JSON Schema로 검증.</p>
+  <figure class="full-diagram"><a href="{{ '/assets/images/sketchflow-architecture.png' | relative_url }}"><img src="{{ '/assets/images/sketchflow-architecture.png' | relative_url }}" alt="Sketch Flow 시스템 아키텍처 및 데이터 흐름도" loading="lazy"></a><figcaption>Sketch Flow의 명세화·생성·검증 흐름</figcaption></figure>
+  <div class="stack-list"><div><strong>App Spec JSON · JSON Schema · AJV</strong><p>화면과 데이터 구조를 공통 명세로 정리하고 필수 필드·자료형·식별자·참조 검증.</p></div><div><strong>Next.js · FastAPI · SQLite</strong><p>생성된 프로토타입에서 화면·API·간단한 데이터 흐름을 확인할 수 있도록 연결.</p></div><div><strong>프리뷰 · 수정과 복구</strong><p>생성 결과를 실행해 화면 이동과 입력 확인. 단순 문구·스타일은 로컬 패치로 수정하고 구조 변경은 명세 갱신 후 재생성.</p></div></div>
+  <h3>구현 과정과 팀 협업</h3>
+  <p>화면과 API·DB가 서로 다른 구조로 생성되는 문제를 줄이기 위해 페이지, 경로, 데이터 구조를 하나의 명세로 연결. 누락 필드와 잘못된 참조를 검사한 뒤 같은 명세에서 FastAPI 라우터와 SQLite 구조를 생성하도록 구현.</p>
+  <p>팀원별 구현 기준 차이로 기능 수정이 반복된 사례를 바탕으로 생성 흐름과 실행·테스트 절차 문서화 및 공유.</p>
+  <p>수정 요청 때 기존 화면까지 바뀌는 문제에 대응. 문구·스타일은 변경 부분만 적용하고, 새 페이지는 명세에 경로를 추가하도록 구현.</p>
+  <h3>실제 화면</h3><div class="image-pair"><figure><a href="{{ '/assets/images/sketchflow-project-input.png' | relative_url }}"><img src="{{ '/assets/images/sketchflow-project-input.png' | relative_url }}" alt="Sketch Flow 프로젝트 스케치와 요구사항 입력 화면" loading="lazy"></a><figcaption>스케치와 요구사항을 입력하는 화면</figcaption></figure><figure><a href="{{ '/assets/images/sketchflow-live-preview.png' | relative_url }}"><img src="{{ '/assets/images/sketchflow-live-preview.png' | relative_url }}" alt="생성된 웹 페이지를 확인하는 Sketch Flow 라이브 프리뷰 화면" loading="lazy"></a><figcaption>생성한 웹 페이지의 라이브 프리뷰</figcaption></figure></div>
+  <h3>검증 결과와 한계</h3><p>Node.js 테스트 78개 중 74개 통과. 남은 실패는 경로 정규화 관련. 항공권 화면 사례의 구조 유사도 58.9%.</p>
+  <p class="awards">2026 한국정보기술학회 하계종합학술대회 우수논문 동상<br>2026 전북대 RISE 캡스톤 디자인 경진대회 은상</p><a class="text-link" href="{{ '/projects/sketchflow-prototype-generation/' | relative_url }}">프로젝트와 회고 보기</a>
+</section>
+<section id="other" class="section other"><h2>기타 프로젝트</h2><div class="other-list"><a href="{{ '/projects/erp-material-request-system/' | relative_url }}"><strong>QR코드를 이용한 ERP 통합 기반 재고, 자재 자동 호출 시스템</strong><span>React · Express · SQL Server로 요청과 재고 흐름 연결</span></a><a href="{{ '/projects/real-estate-growth-analysis/' | relative_url }}"><strong>부동산 매매가격 데이터 기반 도시 성장률 분석</strong><span>PostgreSQL 기반 집계와 지역별 가격 분석</span></a><a href="{{ '/projects/io-optimization/' | relative_url }}"><strong>I/O 최적화</strong><span>Python · psutil 측정과 스케줄링 실험</span></a><a href="{{ '/projects/depression-life-analysis/' | relative_url }}"><strong>우울증과 삶의 상관관계 분석</strong><span>회귀·의사결정나무와 군집 분석</span></a></div><a class="text-link" href="{{ '/projects/' | relative_url }}">전체 프로젝트 보기</a></section>
+</main></div><footer id="footer" class="portfolio-footer"><div><strong>Woo heeseok</strong><span>구축·운영·배움의 기록</span><a href="mailto:milkheesuk@naver.com">Email</a><a href="https://github.com/hiki-pedia">GitHub</a></div></footer>

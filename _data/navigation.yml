@@ -1,16 +1,18 @@
 main:
+  - title: "Portfolio"
+    url: /
   - title: "frontend"
     url: /frontend/
     learning: true
   - title: "backend"
     url: /backend/
     learning: true
-  - title: "Career Log"
-    url: /career-log/
   - title: "Projects"
     url: /projects/
+  - title: "Career Log"
+    url: /career-log/
   - title: "mypage"
-    url: /
+    url: /mypage/
     icon: "fas fa-user"
     icon_only: true
     description: "mypage"

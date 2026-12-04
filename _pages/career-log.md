@@ -13,5 +13,5 @@ sidebar:
 {% include archive-single.html %}
 {% endfor %}
 {% else %}
-<p class="project-empty">아직 작성한 글이 없습니다.</p>
+<p class="project-empty">공개된 글이 없습니다.</p>
 {% endif %}

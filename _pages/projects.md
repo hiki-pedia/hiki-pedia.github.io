@@ -34,7 +34,7 @@ sidebar:
 </div>
 {% endif %}
 {% if operations_posts.size > 0 %}
-<h3 id="{{ topic.id }}-operations" class="project-section__type">운영 <span>{{ operations_posts.size }}</span></h3>
+<h3 id="{{ topic.id }}-operations" class="project-section__type project-section__type--operations">운영 <span>{{ operations_posts.size }}</span></h3>
 <div class="project-grid">
 {% for project_post in operations_posts %}
 {% include project-card.html project=project_post %}

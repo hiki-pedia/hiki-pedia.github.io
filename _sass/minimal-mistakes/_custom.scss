@@ -280,10 +280,12 @@
   }
 }
 
+$project-operations-color: #a84b0a;
+
 .project-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  gap: 0.75rem;
 }
 
 .project-card {
@@ -303,7 +305,7 @@
   display: flex;
   flex-direction: column;
   height: 100%;
-  padding: 1.15rem;
+  padding: 0.8rem;
   color: $text-color;
   text-decoration: none;
 
@@ -323,8 +325,8 @@
 
 .project-card__kind {
   align-self: flex-start;
-  margin-bottom: 0.7rem;
-  padding: 0.15rem 0.5rem;
+  margin-bottom: 0.4rem;
+  padding: 0.1rem 0.45rem;
   color: $link-color;
   background: mix($link-color, $background-color, 8%);
   border-radius: $border-radius;
@@ -332,8 +334,13 @@
   font-weight: 700;
 }
 
+.project-card__kind--operations {
+  color: $project-operations-color;
+  background: mix($project-operations-color, $background-color, 12%);
+}
+
 .project-card__title {
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.4rem;
   font-size: 0.95em;
   line-height: 1.55;
   word-break: keep-all;
@@ -342,7 +349,7 @@
 
 .project-card__summary {
   flex: 1;
-  margin: 0 0 1rem;
+  margin: 0 0 0.55rem;
   color: $muted-text-color;
   font-size: $type-size-6;
   line-height: 1.8;
@@ -353,14 +360,14 @@
 .project-card__technologies {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
-  margin: 0 0 1.2rem;
+  gap: 0.25rem;
+  margin: 0 0 0.65rem;
   padding: 0;
   list-style: none;
 
   li {
     margin: 0;
-    padding: 0.2rem 0.45rem;
+    padding: 0.12rem 0.4rem;
     color: $muted-text-color;
     font-size: $type-size-7;
     line-height: 1.5;
@@ -403,4 +410,8 @@
     margin-left: 0.35rem;
     font-weight: 400;
   }
+}
+
+.project-section__type--operations {
+  color: $project-operations-color;
 }

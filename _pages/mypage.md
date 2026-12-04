@@ -10,7 +10,6 @@ toc: false
 sidebar:
   nav: "docs"
 permalink: /mypage/
-canonical_url: https://hiki-pedia.github.io/
 search: false
 ---
 

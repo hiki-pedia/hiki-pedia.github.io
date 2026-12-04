@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 250" role="img" aria-labelledby="title desc">
+<title id="title">게임 접속과 원격 관리 경로</title><desc id="desc">클라이언트는 공유기와 Nginx를 거쳐 Paper에 접속하고 관리자는 WireGuard와 내부 SSH를 통해 서버를 관리한다.</desc>
+<rect width="840" height="250" rx="8" fill="#f3f7f6"/><g font-family="Arial, sans-serif" fill="#31383c">
+<text x="28" y="35" font-size="14" font-weight="bold" fill="#347d85">GAME ACCESS</text>
+<g fill="#fff" stroke="#c8dddd"><rect x="28" y="52" width="154" height="58" rx="6"/><rect x="226" y="52" width="154" height="58" rx="6"/><rect x="424" y="52" width="168" height="58" rx="6"/><rect x="636" y="52" width="176" height="58" rx="6"/></g>
+<g text-anchor="middle" font-size="15" font-weight="bold"><text x="105" y="86">Minecraft 클라이언트</text><text x="303" y="86">공유기</text><text x="508" y="78">서버 1</text><text x="724" y="78">서버 2</text></g>
+<g text-anchor="middle" font-size="13" fill="#69757a"><text x="508" y="98">Nginx TCP 프록시</text><text x="724" y="98">Paper 컨테이너</text></g>
+<g fill="none" stroke="#78a8a9" stroke-width="2"><path d="M183 81h40m158 0h40m172 0h40"/><path d="m216 76 7 5-7 5m198-10 7 5-7 5m205-10 7 5-7 5"/></g>
+<text x="28" y="150" font-size="14" font-weight="bold" fill="#347d85">ADMINISTRATION</text>
+<g fill="#fff" stroke="#c8dddd"><rect x="28" y="166" width="210" height="56" rx="6"/><rect x="315" y="166" width="210" height="56" rx="6"/><rect x="602" y="166" width="210" height="56" rx="6"/></g>
+<g text-anchor="middle" font-size="15" font-weight="bold"><text x="133" y="200">관리자 Mac</text><text x="420" y="200">서버 1 · WireGuard</text><text x="707" y="200">서버 2 · 내부 SSH</text></g><g fill="none" stroke="#78a8a9" stroke-width="2"><path d="M239 194h72m215 0h72"/><path d="m304 189 7 5-7 5m287-10 7 5-7 5"/></g></g></svg>
