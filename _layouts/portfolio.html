@@ -9,7 +9,39 @@
 <body class="layout--portfolio">
   {% include_cached skip-links.html %}
   {% include masthead.html %}
-  {{ content }}
+  <div class="portfolio-mobile-bar"><button type="button" id="portfolio-menu-toggle" aria-expanded="false" aria-controls="portfolio-menu">포트폴리오 목차 <span aria-hidden="true">＋</span></button><span>{{ page.portfolio_section | default: 'overview' | replace: 'overview', '한눈에 보기' | replace: 'about', '소개와 이력' | replace: 'homelab', 'Linux 홈랩' | replace: 'calmland', '게임 서버 운영' | replace: 'chartmaster', '주식 분석 프로그램' | replace: 'sketchflow', 'Sketch Flow' | replace: 'other', '기타 프로젝트' }}</span></div>
+  <div class="portfolio-shell">
+    <aside class="portfolio-sidebar" id="portfolio-menu" aria-label="포트폴리오 메뉴">
+      <a class="portfolio-sidebar-brand" href="{{ '/' | relative_url }}">우희석 <span>Infrastructure &amp; Cloud</span></a>
+      <nav aria-label="포트폴리오 페이지">
+      {% for group in site.data.portfolio_nav %}
+        <div class="portfolio-nav-group"><h2>{{ group.title }}</h2>
+        {% for item in group.items %}
+          {% assign active = false %}{% if page.portfolio_section == item.key %}{% assign active = true %}{% endif %}
+          <a href="{{ item.url | relative_url }}"{% if active %} class="is-current" aria-current="page"{% endif %}>{{ item.title }}</a>
+        {% endfor %}</div>
+      {% endfor %}
+      </nav>
+      <div class="portfolio-sidebar-footer"><a href="{{ '/projects/' | relative_url }}">기술블로그 프로젝트 기록</a><a href="https://github.com/hiki-pedia">GitHub</a></div>
+    </aside>
+    <main id="portfolio-content" class="portfolio-content" tabindex="-1">
+      <div class="portfolio-breadcrumb"><a href="{{ '/' | relative_url }}">Portfolio</a><span aria-hidden="true">/</span><span>{{ page.title | remove: ' | Portfolio' | replace: 'Portfolio', '한눈에 보기' }}</span></div>
+      <article class="portfolio-article">{{ content }}</article>
+      {% assign portfolio_previous = nil %}{% assign portfolio_next = nil %}{% assign portfolio_seen = false %}
+      {% for group in site.data.portfolio_nav %}{% for item in group.items %}
+        {% if portfolio_seen %}{% if portfolio_next == nil %}{% assign portfolio_next = item %}{% endif %}
+        {% elsif item.key == page.portfolio_section %}{% assign portfolio_seen = true %}
+        {% else %}{% assign portfolio_previous = item %}{% endif %}
+      {% endfor %}{% endfor %}
+      <nav class="portfolio-pagination" aria-label="이전 다음 포트폴리오">
+        {% if portfolio_previous %}<a href="{{ portfolio_previous.url | relative_url }}"><span>이전</span><strong>{{ portfolio_previous.title }}</strong></a>{% else %}<span></span>{% endif %}
+        {% if portfolio_next %}<a href="{{ portfolio_next.url | relative_url }}"><span>다음</span><strong>{{ portfolio_next.title }}</strong></a>{% endif %}
+      </nav>
+      <footer class="portfolio-page-footer"><span>우희석 · 구축하고, 확인하고, 개선한 기록</span><a href="mailto:milkheesuk@naver.com">이메일로 연락하기</a></footer>
+    </main>
+    <aside class="portfolio-outline" aria-label="현재 페이지 목차"><p>이 페이지에서</p><nav id="portfolio-outline-links"></nav><a class="portfolio-back-top" href="#portfolio-content">맨 위로</a></aside>
+  </div>
   {% include scripts.html %}
+  <script src="{{ '/assets/portfolio/script.js' | relative_url }}" defer></script>
 </body>
 </html>

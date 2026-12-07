@@ -1,0 +1,10 @@
+<section id="homelab" class="section">
+  <p class="eyebrow">주요 프로젝트 · 홈랩</p><h1>두 대의 PC로 홈서버 구축하기: Ubuntu와 내부 네트워크, 원격 접속 환경</h1>
+  <ul class="portfolio-tech-stack" aria-label="사용 기술"><li>Ubuntu</li><li>Linux 네트워크</li><li>WireGuard</li><li>SSH</li><li>UFW</li><li>Docker Compose</li></ul>
+  <p>Ubuntu PC 두 대로 홈랩을 직접 구축하고 Calmland 운영과 ChartMaster 데이터 처리에 활용.</p>
+  <figure class="hero-image"><img src="{{ '/assets/images/homelap.JPG' | relative_url }}" alt="집에 설치한 홈랩 서버 PC 두 대" loading="lazy"><figcaption>직접 구성한 두 대의 홈랩 서버</figcaption></figure>
+  <div class="nodes"><div><span>SERVER 1</span><strong>관리 진입점 · 서비스 실행</strong><p>Intel i3-4150 · RAM 약 8GB · HDD 1TB</p></div><div><span>SERVER 2</span><strong>서비스 실행 · 데이터 저장</strong><p>Intel i3-6100 · RAM 약 8GB · SSD 120GB + HDD 1TB</p></div></div>
+  <h3>원격 접속과 서버 역할</h3><p>서버 1에 WireGuard 접속 지점을 구성하고 서버 2는 내부 SSH로 관리. 서버 2의 운영체제와 데이터는 각각 SSD와 HDD로 분리.</p>
+  <figure class="full-diagram"><a href="{{ '/assets/images/homelaparch.png' | relative_url }}"><img src="{{ '/assets/images/homelaparch.png' | relative_url }}" alt="Mac에서 WireGuard로 서버 1에 연결하고 내부 SSH로 서버 2를 관리하는 홈랩 구조" loading="lazy"></a><figcaption>홈랩의 원격 관리 경로 · 이미지 선택 시 원본 크기로 보기</figcaption></figure>
+  <a class="text-link" href="{{ '/projects/dual-node-linux-homelab/' | relative_url }}">홈서버 구축 기록 보기</a>
+</section>

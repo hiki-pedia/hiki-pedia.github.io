@@ -33,3 +33,7 @@ real-estate-growth-analysis:
 sketchflow-prototype-generation:
   summary: 손그림 UI와 요구사항을 구조화해 실행 가능한 웹 프로토타입으로 만드는 캡스톤 프로젝트입니다.
   technologies: [Next.js·React, FastAPI, SQLite, JSON Schema·AJV, JSON Patch, LLM 코드 생성]
+
+calmland-operations-check:
+  summary: 운영 중 만난 문제와 직접 확인한 지표·로그, 원인과 조치 결과를 사례별로 기록합니다.
+  technologies: [Grafana, Prometheus, Docker, Paper 로그, 백업 검증]

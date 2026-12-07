@@ -1,0 +1,62 @@
+<section id="calmland" class="section project">
+  <p class="eyebrow">개인 프로젝트 · CALMLAND</p><h1>Calmland: Minecraft 서버 인프라 구축 및 운영</h1>
+  <ul class="portfolio-tech-stack" aria-label="사용 기술"><li>Ubuntu</li><li>Java · Paper</li><li>Docker Compose</li><li>Nginx</li><li>Python · cron</li><li>SQLite</li><li>Prometheus</li><li>Grafana</li><li>GitHub Actions</li><li>Kubernetes · kind</li></ul>
+  <a class="portfolio-service-link" href="https://calmland.duckdns.org/" target="_blank" rel="noopener noreferrer"><span class="portfolio-service-link__label">직접 운영 중인 서비스</span><strong>Calmland 공식 소개 사이트</strong><span>서버 소개 · 플레이 화면 · 주요 기능을 확인할 수 있습니다.</span><span class="portfolio-service-link__url">calmland.duckdns.org</span></a>
+  <div class="portfolio-page-links"><a href="{{ '/projects/calmland-worker-redesign/' | relative_url }}">서비스 개발 기록</a></div>
+  <h3>프로젝트 배경</h3>
+  <p>외부 이용자가 접속할 수 있는 Minecraft 서버를 집의 Ubuntu PC 두 대로 구축하고, 지연과 장애를 직접 확인할 수 있는 운영 환경 구성.</p>
+  <h3>담당 역할과 기술</h3>
+  <p>개인 프로젝트로 네트워크 구성부터 배포, 모니터링, 용량 시험, 백업 복원까지 담당. 서버 1은 Nginx로 공개 접속을 전달하고, 서버 2는 Docker Compose로 Paper를 실행하도록 역할 분리.</p>
+  <p>Prometheus·Grafana로 호스트와 게임 지표 수집. Python·cron으로 백업과 복제 검증 자동화. GitHub Actions는 리소스팩·경제 기능 등의 변경 검사에 적용.</p>
+  <h3>시스템 구조</h3>
+  <p><strong>게임 접속</strong> — 이용자 → 서버 1의 Nginx → 서버 2의 Paper.</p>
+  <p><strong>모니터링과 백업</strong> — 서버 1에서 두 서버의 지표를 모아 Grafana로 확인하고, 서버 2에서 생성한 백업을 서버 1로 복제·검증.</p>
+  <figure class="full-diagram"><a href="{{ '/assets/images/minecraft/compose-operations.svg' | relative_url }}"><img src="{{ '/assets/images/minecraft/compose-operations.svg' | relative_url }}" alt="서버 1의 Nginx와 모니터링, 서버 2의 Paper와 백업 연결 구조" loading="lazy"></a><figcaption>현재 Compose 운영 구조 · 원본 이미지 보기</figcaption></figure>
+  <figure class="wide-image"><img src="{{ '/assets/images/minpost(1).png' | relative_url }}" alt="Calmland Minecraft 운영 월드 풍경" loading="lazy"><figcaption>Calmland에서 운영하는 Minecraft 월드</figcaption></figure>
+  <h3>모니터링·백업·배포의 구현 상세</h3>
+  <div class="operation-topics">
+    <section>
+      <h3>Paper · Docker Compose</h3>
+      <p>다른 서비스와 자원을 공유하도록 Paper 컨테이너에 CPU 3코어 상당·메모리 3GiB·JVM 힙 2GiB 한도 설정. 월드와 플레이어 데이터는 컨테이너 외부에 저장.</p>
+    </section>
+    <section>
+      <h3>Nginx TCP · WireGuard · SSH</h3>
+      <p>공개 접속은 서버 1의 <strong>Nginx TCP 프록시</strong>에서 서버 2의 Paper로 전달. 관리자 접속 경로는 WireGuard와 내부 SSH로 분리.</p>
+      <p>DuckDNS 주소 자동 갱신 설정 후 외부 회선에서 계정 인증과 월드 입장 확인.</p>
+      <figure class="topic-figure"><img src="{{ '/assets/portfolio/network.svg' | relative_url }}" alt="게임 접속과 원격 관리 경로 구성도" loading="lazy"><figcaption>공개 게임 접속과 원격 관리 경로</figcaption></figure>
+    </section>
+    <section>
+      <h3>Prometheus · Grafana · Discord</h3>
+      <p>CPU와 메모리만으로는 게임 지연을 판단하기 어려워 Prometheus에 호스트와 게임 지표를 함께 연결. Grafana에서 CPU·메모리와 TPS·MSPT·JVM 상태를 나란히 비교.</p>
+      <p>지표 수집 중단과 낮은 TPS에 Discord 알림 설정. 별도 시험 규칙으로 발생·해제 메시지 도착 확인.</p>
+      <figure class="topic-figure"><img src="{{ '/assets/portfolio/monitoring.svg' | relative_url }}" alt="Exporter에서 Prometheus와 Grafana를 거쳐 Discord로 이어지는 지표 수집과 알림 흐름" loading="lazy"><figcaption>호스트·게임 지표 수집과 알림 흐름</figcaption></figure>
+    </section>
+    <section>
+      <h3>Python · cron · 백업</h3>
+      <p>월드·플레이어·플러그인 데이터의 백업 시점을 맞추기 위해 Python과 cron으로 정상 종료 → 백업 → 체크섬 검사 → 재기동 순서 자동화.</p>
+      <p>서버 1에서 완료된 백업을 매시간 가져와 검증하고, 복제 확인 이후 경과 시간을 Grafana에 표시.</p>
+      <p>별도 환경에서 백업 복원 후 서버 기동 확인. 외부 장소에 사본을 보관하는 작업은 후속 과제.</p>
+      <figure class="topic-figure"><img src="{{ '/assets/portfolio/backup.svg' | relative_url }}" alt="서버 2의 콜드 백업과 서버 1의 사본 검증 흐름" loading="lazy"><figcaption>정상 종료 후 백업·검증·기동 및 사본 보관 절차</figcaption></figure>
+    </section>
+    <section>
+      <h3>GitHub Actions · CI/CD</h3>
+      <p>GitHub Actions에서 변경 파일 범위·리소스팩·경제 거래·SQLite 마이그레이션 검사와 커밋별 결과 보관 구성.</p>
+      <p>운영 배포는 정상 종료 → 백업 → 파일 교체 → 재기동 순으로 수동 진행. 시험을 통과한 빌드의 운영 반영 자동화는 계획 단계.</p>
+      <figure class="topic-figure"><a href="{{ '/assets/images/minecraft/calmland-cicd-plan.svg' | relative_url }}"><img src="{{ '/assets/images/minecraft/calmland-cicd-plan.svg' | relative_url }}" alt="GitHub Actions 자동 검사와 수동 운영 반영 흐름" loading="lazy"></a><figcaption>CI 자동 검사와 수동 운영 배포 · CD 워크플로 연결은 후속 작업</figcaption></figure>
+    </section>
+    <section>
+      <h3>Kubernetes · kind</h3>
+      <p>별도 kind 환경에서 Pod 자동 재생성과 PVC 파일 보존 확인. 공개 서버는 Docker Compose로 운영. Paper 시험 서버 기동과 상태 응답까지 확인. 실제 계정 접속과 게임 상태 보존 검증은 후속 실습.</p>
+      <figure class="topic-figure"><a href="{{ '/assets/images/minecraft/kubernetes-lab-plan.svg' | relative_url }}"><img src="{{ '/assets/images/minecraft/kubernetes-lab-plan.svg' | relative_url }}" alt="기존 운영을 유지하며 별도 시험 클러스터에서 Paper와 저장소를 검증하는 계획" loading="lazy"></a><figcaption>Paper 서버 대상 Kubernetes 실습 목표 구성 · 계획 단계</figcaption></figure>
+    </section>
+  </div>
+  <div class="links"><a href="{{ '/projects/calmland-cicd/' | relative_url }}">CI 검사와 운영 배포 기록</a><a href="{{ '/projects/minecraft-kubernetes-lab/' | relative_url }}">Kubernetes 도입</a></div>
+  <h3 class="block-heading">문제 발생 및 해결</h3>
+  <div class="numbered-cases">
+    <article><h4>부하 시험으로 운영 범위 검증</h4><p>운영 범위를 검증하기 위해, 운영 월드에 영향을 주지 않는 동일 자원 한도의 복제 환경에서 5·10·15·20개 봇으로 단계별 시험. 10개 봇의 30분 이동 시험에서 20 TPS·틱 처리 시간 p99 49.57ms를 확인해 운영 기준을 결정.</p><p class="note">통제된 오버월드 분산 이동 기준. 전투와 장기 이용은 별도 검증 범위.</p></article>
+    <article><h4>지형 로딩 지연 원인 분석</h4><p>TPS가 정상인데도 지형 표시가 늦어 게임 지표와 CPU 사용률을 함께 확인. 접속 중 처리할 지형 생성 작업을 줄이기 위해 월드 범위를 조정하고 청크를 사전 생성한 뒤 저장 결과 대조.</p><p>1인 이동 시험의 평균 CPU 사용률 139.99% → 56.58% 기록.</p><p class="note">논리 CPU 하나를 100%로 환산. 시드·Paper 버전·자원 한도 등이 함께 바뀐 조건에서 비교.</p></article>
+    <article><h4>서버 간 지표 수집 복구</h4><p>서버 간 지표 수집 시간 초과를 방화벽과 Docker 포트 매핑에서 추적. 수집 서버에만 접근을 허용한 뒤 Prometheus에서 수집 복구 확인.</p></article>
+  </div>
+  <div class="image-pair"><figure><a href="{{ '/assets/images/minpost(2).png' | relative_url }}"><img src="{{ '/assets/images/minpost(2).png' | relative_url }}" alt="부하 시험 중 Grafana 호스트 CPU와 메모리 지표" loading="lazy"></a><figcaption>부하 시험 중 호스트 자원 관측</figcaption></figure><figure><a href="{{ '/assets/images/minpost(3).png' | relative_url }}"><img src="{{ '/assets/images/minpost(3).png' | relative_url }}" alt="Grafana 게임 대시보드의 TPS, MSPT, 접속자와 JVM 지표" loading="lazy"></a><figcaption>게임 지표와 JVM 대시보드</figcaption></figure></div>
+  <div class="links"><a href="{{ '/projects/minecraftgameserver/' | relative_url }}">운영 상세 기록</a><a href="{{ '/docs/minecraft/capacity-test/' | relative_url }}">부하 시험 방법과 결과</a><a href="{{ '/docs/minecraft/calmland-capacity-20261104-results.json' | relative_url }}">시험 집계 JSON</a></div>
+</section>

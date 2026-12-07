@@ -1,0 +1,52 @@
+<section id="chartmaster" class="section project">
+  <p class="eyebrow">개인 프로젝트 · CHARTMASTER</p><h1>ChartMaster: Airflow와 AWS를 활용한 주식 데이터 기반 AI 분석 시스템</h1>
+  <ul class="portfolio-tech-stack" aria-label="사용 기술"><li>Python</li><li>Apache Airflow</li><li>Docker Compose</li><li>PostgreSQL</li><li>FastAPI</li><li>Electron · React</li><li>pandas</li><li>XGBoost · PyTorch</li><li>AWS S3 · IAM</li></ul>
+  <h3>프로젝트 배경</h3>
+  <p>한국·미국 주식과 ETF 29개의 가격 데이터를 수집하고, 분석·예측 결과를 화면에서 조회하는 개인 프로젝트입니다. 매일 데이터가 추가되는 서비스를 직접 운영하며 수집 자동화부터 품질 검사, 백업·복원까지 연결했습니다.</p>
+  <p>처음에는 채용공고 데이터를 대상으로 했지만, 반복 수집과 재처리·모델 실행까지 경험하기 위해 주식 데이터로 주제를 바꿨습니다. 예측 정확도만 높이기보다 서버가 중단돼도 데이터를 다시 채우고, 어떤 실행이 어떤 결과를 만들었는지 확인할 수 있는 구조를 우선했습니다.</p>
+  <h3>담당 역할과 기술</h3>
+  <p>Python 수집·정제 작업과 Airflow DAG를 직접 구성해 시장별 실행 순서와 재시도 관리. PostgreSQL에는 실행·품질 이력 저장, FastAPI와 Electron을 연결해 가격과 예측 결과 조회.</p>
+  <p>홈서버의 파일을 AWS S3에 복제하고, IAM으로 복제 경로에 필요한 권한만 부여.</p>
+  <h3>두 서버의 역할 분리</h3>
+  <p>서버1에는 Docker Compose로 Airflow와 FastAPI를 실행하고, 서버2에는 시계열 파일과 PostgreSQL을 배치했습니다. 수집·가공 작업을 수행하는 곳과 데이터를 보관하는 곳을 나눠 각 계층의 장애와 저장 상태를 따로 확인하도록 구성했습니다.</p>
+  <p>가격 원본과 가공 결과는 파일로 저장하고, DB에는 파일 위치·행 수·실행 결과·품질 검사·모델 이력을 기록했습니다. Airflow 자체 실행 상태를 저장하는 내부 DB도 프로젝트 DB와 분리했습니다.</p>
+  <h3>데이터 파이프라인 구조</h3>
+  <p>Airflow가 시장별 수집·정제·품질 검사 순서를 관리. 검사 후 분석·예측 작업과 S3 파일 복제를 각각 실행하고, 조회 화면은 FastAPI를 통해 결과를 읽는 구조.</p>
+  <div class="pipeline"><span>수집</span><span>정제·병합</span><span>품질 검사</span><span>가공·예측 / S3 복제</span></div>
+  <div class="stack-list">
+    <div><strong>Python · Airflow · Docker Compose</strong><p>Python으로 수집·정제 작업 구현. Airflow DAG에서 시장별 실행 순서와 재시도 관리.</p></div>
+    <div><strong>PostgreSQL · 파일 저장소</strong><p>시계열 파일과 실행 메타데이터를 분리. PostgreSQL에서 실행·품질·모델 이력 추적.</p></div>
+    <div><strong>FastAPI · Electron · React</strong><p>FastAPI로 가격·품질·예측 결과를 제공하고 Electron 화면에서 조회.</p></div>
+    <div><strong>AWS S3 · IAM</strong><p>S3 공개 접근 차단·암호화·버전 관리 설정. IAM 권한은 복제 대상 경로로 제한.</p></div>
+  </div>
+  <p>한국장은 서울 시간, 미국장은 뉴욕 시간을 기준으로 실행해 서머타임을 반영했습니다. 태스크 실패 시 20분 간격으로 최대 3회 재시도하고, 같은 DAG의 동시 실행은 1개로 제한했습니다.</p>
+  <h3 class="block-heading">데이터 누락 복구와 품질 검사</h3>
+  <div class="numbered-cases">
+    <article><h4>서버 중단 뒤 누락 구간 복구</h4><p>서버가 꺼진 동안 빠진 거래일을 복구하기 위해 Airflow의 실행 이력 대신 실제 저장 파일을 기준으로 누락 구간 판정. 최근 거래일을 겹쳐 수집하고 누락 구간만 다시 채우는 작업 구현.</p></article>
+    <article><h4>휴장과 누락 구분 및 가격 이상 보완</h4><p>거래소 일정으로 휴장일과 수집 누락을 구분. 원본을 보존하고 다른 수집 경로와 대조해 가격 이상 16행과 누락 거래일 5개 보완.</p><p class="note">교차 확인에 Naver 기반 수집 경로 사용.</p></article>
+  </div>
+  <div class="image-pair"><figure><a href="{{ '/assets/images/chartpost(1).JPG' | relative_url }}"><img src="{{ '/assets/images/chartpost(1).JPG' | relative_url }}" alt="ChartMaster Airflow DAG 작업 연결과 실행 상태" loading="lazy"></a><figcaption>Airflow DAG 작업 흐름과 실행 상태</figcaption></figure><figure><a href="{{ '/assets/images/chartpost(2).png' | relative_url }}"><img src="{{ '/assets/images/chartpost(2).png' | relative_url }}" alt="ChartMaster Electron 종목 상세 차트 화면" loading="lazy"></a><figcaption>Electron 종목 상세 조회 화면</figcaption></figure></div>
+  <h3>FastAPI와 조회 화면</h3>
+  <p>Electron·React 화면이 서버의 파일과 DB에 직접 접근하지 않고 FastAPI를 통해 가격·품질·예측 결과와 Airflow 실행 이력을 읽도록 했습니다. 화면 조회와 모델 실행을 분리해 차트를 열 때마다 재학습하지 않게 했습니다.</p>
+  <p>실제 연결이 실패했는데 샘플 데이터로 정상처럼 보이는 일을 피하려고 Mock과 Live 상태를 구분했습니다. 수집 데이터가 최신인지, 최근 작업이 실패했는지도 각각 표시했습니다.</p>
+  <h3>모델 실행과 결과 추적</h3>
+  <p>5거래일 뒤 상승 여부를 대상으로 Random Forest·XGBoost·LSTM·Transformer-lite·앙상블을 비교했습니다. 시간순으로 학습·검증·평가 구간을 나누고 모델 버전과 평가 지표를 DB에 남겼습니다.</p>
+  <p>과거 비교에서 ROC-AUC가 0.5 근처여서 높은 예측력을 확보했다고 판단하지 않았습니다. 모델 연구를 더 늘리기보다 품질 검사를 통과한 데이터로 학습·예측하고, 산출물을 API와 화면에서 확인하는 흐름에 집중했습니다.</p>
+  <figure class="evidence-image"><a href="{{ '/assets/images/chartpost(4).png' | relative_url }}"><img src="{{ '/assets/images/chartpost(4).png' | relative_url }}" alt="주식 분석 프로그램의 예측 확대 차트와 방향 시나리오" loading="lazy"></a><figcaption>저장된 예측 결과를 조회하는 화면. 연장선은 방향 시나리오이며 미래 종가의 회귀 예측은 아닙니다.</figcaption></figure>
+  <h3>파일 사본과 DB 복원 검증</h3><p>업로드 성공 여부에 더해 원본과 같은 내용이 복제됐는지 확인하기 위해 S3 객체 1,054개를 다시 내려받아 SHA-256 체크섬 대조. PostgreSQL 백업은 별도 임시 DB에 복원.</p>
+  <figure class="evidence-image"><a href="{{ '/assets/images/chartpost(3).png' | relative_url }}"><img src="{{ '/assets/images/chartpost(3).png' | relative_url }}" alt="Airflow 주간 파일과 PostgreSQL 백업 검증 로그" loading="lazy"></a><figcaption>주간 파일·DB 백업 검증 로그</figcaption></figure>
+  <p>파일과 DB는 매주 일요일 오전 3시(KST)에 별도로 백업하도록 예약했습니다. 파일 목록·압축·체크섬을 검사하고, DB는 운영 원본을 덮어쓰지 않는 임시 DB에서 복원을 확인했습니다.</p>
+  <h3>AWS 도입과 비용 선택</h3>
+  <p>처음에는 S3와 RDS로 전체 이전하려 했지만 상시 DB 비용을 고려해 홈서버를 주 저장소로 유지하고 S3에 외부 사본을 두는 방식으로 좁혔습니다. 자동 복제 계정에는 지정 버킷과 경로의 조회·쓰기만 허용하고 삭제와 IAM 관리 권한은 제외했습니다.</p>
+  <p>검증 당시 S3 객체 1,054개를 재다운로드해 원본과 체크섬이 일치함을 확인했습니다. 이 결과는 수동 복제 검증이며, 정기 실행의 지속적인 성공이나 DB dump의 외부 보관까지 검증한 것은 아닙니다.</p>
+  <h3>발생한 문제와 해결</h3>
+  <div class="numbered-cases">
+    <article><h4>재실행만으로 해결되지 않는 누락</h4><p>Airflow 실행 이력과 실제 파일의 완전성은 달랐습니다. 저장 날짜와 거래소 일정을 비교하고 최근 5달력일을 겹쳐 수집한 뒤 병합·중복 제거해 누락 복구와 공급자의 값 정정을 함께 처리했습니다.</p></article>
+    <article><h4>잘못된 데이터의 후속 전파</h4><p>원천 가격에서 이상을 발견해 raw는 보존하고 교차 확인한 결과를 curated로 분리했습니다. 품질 오류가 있으면 예측과 S3 복제가 진행되지 않도록 검사 단계를 연결했습니다.</p></article>
+    <article><h4>차트의 빈 구간과 보이지 않는 예측</h4><p>선택 기간만 불러오던 방식은 과거로 이동하면 빈 화면이 나왔습니다. 전체 이력을 유지하며 표시 범위만 바꾸고, 짧은 예측은 최근 구간을 확대한 별도 차트로 보여주도록 수정했습니다.</p></article>
+    <article><h4>과거 성공과 현재 실행 환경의 차이</h4><p>과거 모델 학습은 완료했지만 이후 Airflow 이미지에서 torch·xgboost 의존성 누락을 확인했습니다. 자동 실행이 계속 정상이라고 보지 않고 실행 이미지 복구와 정기 실행 재검증을 남은 작업으로 구분했습니다.</p></article>
+  </div>
+  <h3>향후 계획</h3>
+  <p>모델 실행 의존성을 복구한 뒤 시장별 정기 실행과 S3 복제를 다시 확인할 예정입니다. DB dump 외부 보관과 S3 버전 복원·보존 정책도 검증하고, 이후 필요한 때만 실행하는 SageMaker 학습 작업으로 확장하려 합니다. 뉴스·문서 검색을 통한 RAG 분석은 후속 계획으로 남겨뒀습니다.</p>
+  <a class="text-link" href="{{ '/projects/chartmaster-ai-stock-data-platform/' | relative_url }}">ChartMaster 구축·검증 기록 보기</a>
+</section>
