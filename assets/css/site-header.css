@@ -1,3 +1,6 @@
+/* Keep the shared frame stable on both short and long pages. */
+html { overflow-y: scroll; }
+
 .site-header {
   position: sticky;
   top: 0;
@@ -30,7 +33,7 @@
 }
 
 .site-header a[aria-current="page"] {
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .site-header a:focus-visible {
@@ -70,6 +73,7 @@
 }
 
 .site-header nav a {
+  font-weight: 600;
   white-space: nowrap;
 }
 

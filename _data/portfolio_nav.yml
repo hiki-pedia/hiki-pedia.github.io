@@ -1,0 +1,27 @@
+- title: 포트폴리오
+  items:
+  - title: 한눈에 보기
+    url: /
+    key: overview
+  - title: 소개와 이력
+    url: /portfolio/profile/
+    key: about
+- title: 인프라 · 서비스
+  items:
+  - title: Linux 홈랩
+    url: /portfolio/homelab/
+    key: homelab
+  - title: 게임 서버 운영
+    url: /portfolio/game-server/
+    key: calmland
+  - title: 주식 분석 프로그램
+    url: /portfolio/stock-analysis/
+    key: chartmaster
+- title: 협업 · 프로젝트
+  items:
+  - title: Sketch Flow
+    url: /portfolio/sketch-flow/
+    key: sketchflow
+  - title: 기타 프로젝트
+    url: /portfolio/other/
+    key: other
