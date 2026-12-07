@@ -13,5 +13,5 @@ sidebar:
 {% include archive-single.html %}
 {% endfor %}
 {% else %}
-<p class="project-empty">공개된 글이 없습니다.</p>
+<div class="list__item"><article class="archive__item"><h2 class="archive__item-title"><a href="{{ '/career-log/career-log-01/' | relative_url }}">첫 번째 취업 기록</a></h2><p class="archive__item-excerpt">비밀번호를 입력한 뒤 읽을 수 있는 개인 기록입니다.</p></article></div>
 {% endif %}
